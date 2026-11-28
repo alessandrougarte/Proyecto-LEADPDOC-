@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEADPDOC · Lámpara de escritorio automática</title>
+  <meta name="description" content="Lámpara de escritorio automática con detección de presencia y oscuridad configurable. Proyecto integrador de Tecsup Arequipa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,700&family=Cinzel:wght@700;900&family=Dela+Gothic+One&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,700;1,900&family=Righteous&family=Rye&family=Space+Grotesk:wght@400;500;600;700&family=Special+Elite&family=Syne:wght@700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#inicio">
+      <span class="estrella" aria-hidden="true">★</span>
+      <span>LEADPDOC</span>
+    </a>
+    <nav aria-label="Capítulos">
+      <a href="#proyecto">Proyecto</a>
+      <a href="#requisitos">Requisitos</a>
+      <a href="#circuito">Circuito</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#prototipo">Prototipo</a>
+      <a href="#materiales">Materiales</a>
+      <a href="#equipo">Equipo</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="portada">
+      <span class="sfx go a" lang="ja" aria-hidden="true">ゴゴゴ</span>
+      <span class="sfx go b" lang="ja" aria-hidden="true">ゴゴゴ</span>
+      <div class="int">
+        <div class="col-texto">
+          <p class="sello">Edición Técnica · Tecsup Arequipa 2026</p>
+          <h1>La lámpara que despierta cuando llegas</h1>
+          <p class="globo">LEADPDOC detecta tu presencia y el nivel de oscuridad del cuarto, y enciende la iluminación por ti sin tocar un interruptor.</p>
+          <p class="globo b">¡Otra madrugada frente al escritorio… y con la luz justa al instante!</p>
+          <p class="origen">Proyecto integrador de Dispositivos y Circuitos Electrónicos · Electrónica y Automatización Industrial (2C5S-B) · Arequipa, Perú.</p>
+        </div>
+
+        <div class="escena" id="escena" data-o="false" data-p="false" data-e="false">
+          <span class="sfx fx m" lang="ja" aria-hidden="true">ゴゴゴ</span>
+          <span class="sfx fx d" lang="ja" aria-hidden="true">ドン!</span>
+          <svg viewBox="0 0 520 360" role="img" aria-label="Simulación visual de la lámpara de escritorio respondiendo a oscuridad y presencia">
+            <defs>
+              <linearGradient id="haz" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffd400" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#ffd400" stop-opacity=".12"/>
+              </linearGradient>
+            </defs>
+            <polygon class="cono" points="186,118 334,118 415,300 105,300" fill="url(#haz)"/>
+            <rect class="mesa" x="0" y="300" width="520" height="60"/>
+            <g class="persona">
+              <circle cx="400" cy="214" r="24"/>
+              <path d="M360 300C360 250 380 240 400 240S440 250 440 300Z"/>
+            </g>
+            <rect class="cuerpo" x="80" y="262" width="110" height="38" rx="3"/>
+            <circle class="perilla-svg" cx="145" cy="281" r="10"/>
+            <line class="aguja-svg" x1="145" y1="281" x2="145" y2="273"/>
+            <circle cx="110" cy="281" r="9" fill="#fff3d1" stroke="#150b2b" stroke-width="2"/>
+            <rect class="cuerpo" x="96" y="140" width="14" height="124"/>
+            <path class="cuerpo" d="M96 148V134Q96 110 120 110H204V126H124Q110 126 110 140V148Z"/>
+            <rect class="brillo" x="152" y="118" width="60" height="9" rx="2"/>
+          </svg>
+          <div class="mandos">
+            <label><input type="checkbox" id="osc"><span class="sw"></span>Hay oscuridad</label>
+            <label><input type="checkbox" id="mov"><span class="sw"></span>Hay movimiento</label>
+            <label><input type="checkbox" id="dia"><span class="sw"></span>Perilla en modo día</label>
+            <p class="estado" id="estado" aria-live="polite">Hay luz y nadie en el escritorio: la lámpara sigue apagada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tira" aria-hidden="true">
+        <div>
+          <span>★ PIR HC-SR501 · 110° · 3 m</span>
+          <span>★ LDR + POTENCIÓMETRO 10 kΩ</span>
+          <span>★ LÓGICA SERIE 2N2222A + BC557A</span>
+          <span>★ MOSFET IRLZ44N</span>
+          <span>★ TEMPORIZADOR τ = 47 s</span>
+          <span>★ ALIMENTACIÓN 6 V (4×AA)</span>
+          <span>★ PIR HC-SR501 · 110° · 3 m</span>
+          <span>★ LDR + POTENCIÓMETRO 10 kΩ</span>
+          <span>★ LÓGICA SERIE 2N2222A + BC557A</span>
+          <span>★ MOSFET IRLZ44N</span>
+          <span>★ TEMPORIZADOR τ = 47 s</span>
+          <span>★ ALIMENTACIÓN 6 V (4×AA)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="parte t1" id="proyecto">
+      <span class="sfx fxp" lang="ja" aria-hidden="true">ザワ…</span>
+      <div class="cap">
+        <p class="num">Capítulo 01</p>
+        <h2 class="franja">El problema y la solución</h2>
+        <div class="panel doble">
+          <p>Muchos estudiantes trabajan en sus tareas y proyectos durante la madrugada. Por cansancio, costumbre o para no despertar a quienes duermen en casa con la luz principal, terminan estudiando casi a oscuras y forzando la vista.</p>
+          <p><strong>LEADPDOC</strong> automatiza la iluminación del escritorio: enciende un arreglo de LEDs solo cuando detecta movimiento en un entorno oscuro. Además, su perilla de sensibilidad permite ajustar el umbral de luz hasta activarse también de día cuando se necesita apoyo visual.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="parte t8" id="requisitos">
+      <div class="cap">
+        <p class="num">Capítulo 02</p>
+        <h2 class="franja">Qué debe cumplir</h2>
+        <dl class="cuadros">
+          <div>
+            <dt>110°</dt>
+            <dd>Ángulo de apertura del sensor PIR: responde cuando estás frente al escritorio y evita falsos disparos laterales.</dd>
+          </div>
+          <div>
+            <dt>3 m</dt>
+            <dd>Alcance frontal máximo de detección térmica infrarroja.</dd>
+          </div>
+          <div>
+            <dt>Perilla</dt>
+            <dd>Potenciómetro de 10 kΩ para calibrar el umbral de oscuridad o forzar uso diurno.</dd>
+          </div>
+          <div>
+            <dt>6 V</dt>
+            <dd>Cuatro pilas AA en serie: portátil, autónomo y sin depender de un tomacorriente.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="parte t3" id="circuito">
+      <span class="sfx fxp" lang="ja" aria-hidden="true">バァーン</span>
+      <div class="cap">
+        <p class="num">Capítulo 03</p>
+        <h2 class="franja">Arquitectura del circuito</h2>
+        <div class="etapas" role="tablist" aria-label="Etapas del circuito">
+          <button role="tab" aria-selected="true" data-i="0">01 · Temporización</button>
+          <button role="tab" aria-selected="false" data-i="1">02 · Detección de luz</button>
+          <button role="tab" aria-selected="false" data-i="2">03 · Activación</button>
+          <button role="tab" aria-selected="false" data-i="3">04 · Salida</button>
+        </div>
+        <div class="info" id="info" role="tabpanel"></div>
+        <div class="flujo-caja">
+          <p class="flujo">PIR (3.3 V) → R10 (1 kΩ) → D1 (1N4148) → C1 (470 µF) ∥ R11 (100 kΩ) → R6 (100 kΩ) → Q1 (2N2222A)<br>LDR + Potenciómetro (10 kΩ) → R3 (700 kΩ) → Q2 (2N2222A)<br>Q1 + Q2 en serie → nodo R4 (10 kΩ) → Q3 (BC557A) → R5 (100 Ω) → Q4 (IRLZ44N) ∥ R8 (100 kΩ) → Arreglo LED</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="parte t2" id="resultados">
+      <span class="sfx fxp" lang="ja" aria-hidden="true">ドドド</span>
+      <div class="cap">
+        <p class="num">Capítulo 04</p>
+        <h2 class="franja">Teoría contra realidad</h2>
+        <div class="tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Magnitud eléctrica</th>
+                <th>Teórico</th>
+                <th>Simulado</th>
+                <th>Medido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Tensión del detector con luz (V)</td><td>1.000</td><td>0.999</td><td>0.60</td></tr>
+              <tr><td>Tensión del detector sin luz (V)</td><td>5.647</td><td>5.08*</td><td>5.45</td></tr>
+              <tr><td>Corriente de base de Q2 con luz (µA)</td><td>0.429</td><td>0.652</td><td>0.027</td></tr>
+              <tr><td>Corriente de base de Q2 sin luz (µA)</td><td>7.067</td><td>7.22</td><td>6.011</td></tr>
+              <tr><td>Corriente de colector de Q2 con luz (µA)</td><td>47.9</td><td>48.3</td><td>46.052</td></tr>
+              <tr><td>Corriente de colector de Q2 sin luz (µA)</td><td>764</td><td>771</td><td>758.056</td></tr>
+              <tr><td>Tensión base-emisor de Q3 con luz (V)</td><td>-0.40</td><td>-0.476</td><td>0.00</td></tr>
+              <tr><td>Tensión base-emisor de Q3 sin luz (V)</td><td>-0.70</td><td>-0.676</td><td>-0.68</td></tr>
+              <tr><td>Corriente por R8 (µA)</td><td>60</td><td>60.3</td><td>59.757</td></tr>
+              <tr><td>Potencia disipada en R8 (mW)</td><td>0.36</td><td>0.36</td><td>0.35</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel nota-tabla">
+          <p>El condensador <code>C1</code> (470 µF) junto a <code>R11</code> (100 kΩ) establece una constante de tiempo <strong>τ = 47 s</strong> y tarda cerca de <strong>61,7 s</strong> en descender de 2,6 V a 0,7 V, sosteniendo la luz encendida tras cesar el movimiento.</p>
+          <p class="aclaracion">* En la simulación de Multisim (<code>LAMP.ms14</code>) el modelo conductual del LDR alcanza <code>100 kΩ</code> a <code>0 V</code> (oscuridad, midiendo hasta <code>5,68 V</code> en sonda) y <code>1 kΩ</code> a <code>1 V</code> (luz). En el prototipo físico se aproximaron esas condiciones extremas con iluminación directa y cobertura manual.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="parte t6" id="prototipo">
+      <div class="cap">
+        <p class="num">Capítulo 05</p>
+        <h2 class="franja">Del papel al prototipo</h2>
+        <div class="hechos">
+          <article class="hecho">
+            <span class="tag-hecho">Caso 01</span>
+            <h3>Q2 no conmutaba</h3>
+            <p>En las primeras pruebas de simulación, el transistor Q2 no alcanzaba conducción adecuada con la señal del divisor del LDR.</p>
+            <p><strong>Solución:</strong> se calibró <code>R3</code> a <code>700 kΩ</code> y se reajustó la polarización de los BJT. En el prototipo se logró combinando <code>470 kΩ + 270 kΩ</code> en serie (<code>737 kΩ</code> medidos).</p>
+          </article>
+          <article class="hecho">
+            <span class="tag-hecho">Caso 02</span>
+            <h3>Alimentación cortada</h3>
+            <p>Al energizar el montaje físico en protoboard, el arreglo de LEDs no encendía pese a verificar las conexiones principales.</p>
+            <p><strong>Solución:</strong> los rieles de alimentación de la protoboard estaban partidos a la mitad; se añadieron puentes de continuidad.</p>
+          </article>
+          <article class="hecho">
+            <span class="tag-hecho">Caso 03</span>
+            <h3>La lámpara no apagaba</h3>
+            <p>Una vez activado el MOSFET IRLZ44N, la compuerta quedaba cargada y mantenía los LEDs encendidos indefinidamente.</p>
+            <p><strong>Solución:</strong> se instaló la resistencia <em>pull-down</em> <code>R8</code> de <code>100 kΩ</code> entre Gate y tierra (<code>98,9 kΩ</code> reales).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="parte t4" id="materiales">
+      <div class="cap">
+        <p class="num">Capítulo 06</p>
+        <h2 class="franja">Materiales y lista BOM</h2>
+        <div class="panel">
+          <ul class="lista">
+            <li>4 pilas AA (fuente portátil de 6 V)</li>
+            <li>1 sensor PIR HC-SR501 (110°, 3 m)</li>
+            <li>1 fotorresistencia LDR</li>
+            <li>1 potenciómetro lineal de 10 kΩ</li>
+            <li>2 transistores NPN 2N2222A (Q1, Q2)</li>
+            <li>1 transistor PNP BC557A (Q3)</li>
+            <li>1 MOSFET IRLZ44N canal N lógico (Q4)</li>
+            <li>1 diodo rápido 1N4148 (D1)</li>
+            <li>1 condensador electrolítico 470 µF (C1)</li>
+            <li>Resistencias: 1 kΩ, 10 kΩ, 100 Ω, 100 kΩ (×3), 270 kΩ + 470 kΩ</li>
+            <li>Prototipo: 18 LEDs amarillos (6 ramas × 22 Ω) · Simulación: 24 LEDs (8 ramas)</li>
+            <li>Estructura en cartón reforzado, cinta masking, silicona, PCB Zero y estaño</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="parte t9" id="presupuesto">
+      <span class="sfx fxp" lang="ja" aria-hidden="true">キラッ</span>
+      <div class="cap">
+        <p class="num">Capítulo 07</p>
+        <h2 class="franja">Presupuesto y demo</h2>
+        <div class="panel">
+          <p class="cifra-presupuesto">Presupuesto máximo permitido: <strong>S/ 40.00</strong> · Costo total ejecutado: <strong>S/ 30.00</strong></p>
+          <p>Incluye repuestos por pruebas de laboratorio y materiales reciclados para la carcasa ecoamigable.</p>
+          <div class="acciones">
+            <a class="btn-comic" href="https://drive.google.com/file/d/1SQcp0KcJvIGiNiEUb20C31NXOcXsrwyn/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver video demostrativo</a>
+            <a class="btn-comic sec" href="simulacion/LAMP.ms14" download>Descargar simulación (.ms14)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="parte t7" id="equipo">
+      <div class="cap">
+        <p class="num">Capítulo final</p>
+        <h2 class="franja">Equipo de desarrollo</h2>
+        <ul class="equipo">
+          <li><span>01</span>Jorge Antonio Yordano Cusi Tito</li>
+          <li><span>02</span>Santiago Emanuel Pérez López</li>
+          <li><span>03</span>Alessandro Alberto Ugarte Marron</li>
+        </ul>
+        <p class="docente">Docente: Juan Diego Cerrón Salcedo · Tecsup Arequipa, Perú · 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="parte t5">
+    <span class="sfx" lang="ja" aria-hidden="true">ドドド</span>
+    <p class="pie-meta">LEADPDOC · Lámpara de escritorio automática con detección de presencia y oscuridad configurable · Tecsup Arequipa, 2026.</p>
+  </footer>
+
+  <script>
+    const E = document.getElementById("escena"),
+          O = document.getElementById("osc"),
+          M = document.getElementById("mov"),
+          D_MODO = document.getElementById("dia"),
+          S = document.getElementById("estado");
+
+    function act() {
+      const o = O.checked,
+            m = M.checked,
+            dia = D_MODO.checked,
+            e = (o || dia) && m;
+      E.dataset.o = o;
+      E.dataset.p = m;
+      E.dataset.e = e;
+      E.dataset.d = dia;
+
+      if (e && dia && !o) {
+        S.textContent = "Perilla en modo día y presencia detectada: ¡la lámpara se enciende incluso con luz ambiental!";
+      } else if (e) {
+        S.textContent = "Oscuridad y movimiento detectados: ¡el sistema desata su iluminación!";
+      } else if (o || dia) {
+        S.textContent = "Condición lista, pero sin movimiento frente al sensor: la lámpara permanece en espera.";
+      } else if (m) {
+        S.textContent = "Hay movimiento, pero suficiente luz en el cuarto: la energía se ahorra.";
+      } else {
+        S.textContent = "Hay luz y nadie en el escritorio: la lámpara sigue apagada.";
+      }
+    }
+    O.onchange = M.onchange = D_MODO.onchange = act;
+
+    const D = [
+      [
+        "Etapa de temporización",
+        "El sensor PIR emite un pulso breve al detectar movimiento. Esta etapa retiene la señal para mantener la lámpara encendida unos 61,7 s tras dejar de moverse.",
+        [
+          "PIR HC-SR501: entrega pulso alto de 3,3 V al detectar radiación infrarroja",
+          "R10 / R1 (1 kΩ): limita la corriente inicial de carga a ~2,6 mA",
+          "D1 (1N4148): deja cargar el capacitor e impide el retorno hacia el PIR",
+          "C1 (470 µF) + R11 (100 kΩ): red RC con τ = 47 s de descarga controlada",
+          "R6 (100 kΩ): acopla la tensión del capacitor a la base de Q1"
+        ]
+      ],
+      [
+        "Etapa de detección de luz",
+        "Evalúa la iluminación ambiental mediante un divisor resistivo calibrable. Con luz el LDR cae cerca de 1 kΩ y en oscuridad sube hacia 80–100 kΩ.",
+        [
+          "LDR: varía su resistencia de forma inversa a la luz recibida",
+          "Potenciómetro 10 kΩ: perilla frontal que ajusta el umbral o fuerza modo día",
+          "R3 (700 kΩ): limita la corriente de base de Q2 (~0,43 µA con luz / ~7,1 µA en oscuridad)",
+          "Q2 (2N2222A): conduce con fuerza únicamente cuando predomina la oscuridad"
+        ]
+      ],
+      [
+        "Etapa de activación",
+        "Q1 y Q2 forman una compuerta AND discreta en serie hacia tierra. Solo si ambos conducen a la vez, cae la tensión del nodo y se polariza el transistor PNP.",
+        [
+          "R4 (10 kΩ): referencia el nodo de control al riel positivo de 6 V",
+          "Q1 + Q2 en serie: cierran el camino hacia GND solo con presencia y oscuridad",
+          "Q3 (BC557A): transistor PNP que entra en conducción cuando V_BE ≈ −0,68 V"
+        ]
+      ],
+      [
+        "Etapa de salida",
+        "Q3 excita la compuerta del MOSFET de potencia de nivel lógico, conmutando el arreglo de LEDs con pérdidas mínimas.",
+        [
+          "R5 (100 Ω): amortigua picos de corriente transitoria hacia la compuerta",
+          "R8 (100 kΩ): resistencia pull-down que descarga el Gate y garantiza el apagado",
+          "MOSFET IRLZ44N: interruptor de potencia para la carga de 6 V",
+          "Arreglo LED: ramas de 3 LEDs amarillos en serie con resistencias de 22 Ω"
+        ]
+      ]
+    ];
+
+    const I = document.getElementById("info"),
+          B = document.querySelectorAll(".etapas button");
+
+    function ver(i) {
+      B.forEach((b, k) => b.setAttribute("aria-selected", k == i));
+      I.innerHTML =
+        "<div><h3>" + D[i][0] + "</h3><p>" + D[i][1] + "</p></div>" +
+        "<ul>" + D[i][2].map(x => "<li>" + x + "</li>").join("") + "</ul>";
+    }
+    B.forEach((b, k) => b.onclick = () => ver(k));
+    ver(0);
+  </script>
+</body>
+</html>
