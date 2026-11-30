@@ -27,7 +27,7 @@ Una perilla permite ajustar el umbral de luz para que también funcione de día.
 ```
 
 ## Ver la página web
-Con GitHub Pages activado: `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`
+Con GitHub Pages activado: `https://alessandrougarte.github.io/Proyecto-LEADPDOC-/#presupuesto`
 
 En local, basta con abrir `index.html` en el navegador.
 
